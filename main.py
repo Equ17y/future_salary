@@ -45,15 +45,16 @@ def get_vacancies_from_hh(language):
     total_found = 0
 
     while True:
+        days_interval = timedelta(days=30)
+        date_from = (datetime.now() - days_interval).strftime('%Y-%m-%d')
+
         params = {
             'area': HH_MOSCOW_AREA_ID,
             'text': f'программист {language}',
             'page': page,
             'per_page': HH_RESULTS_PER_PAGE,
-            'date_from': (
-                datetime.now() -
-                timedelta(
-                    days=30)).strftime('%Y-%m-%d')}
+            'date_from': date_from
+        }
 
         response = requests.get(url, params=params)
         response.raise_for_status()
