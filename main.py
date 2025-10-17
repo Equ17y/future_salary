@@ -78,14 +78,10 @@ def get_hh_statistic(vacancies, total_found):
     salaries = [predict_rub_salary_hh(v) for v in vacancies]
     valid_salaries = [s for s in salaries if s]
 
-    if not valid_salaries:
-        return {
-            'vacancies_found': total_found,
-            'vacancies_processed': 0,
-            'average_salary': 0
-        }
-
-    average_salary = int(sum(valid_salaries) / len(valid_salaries))
+    average_salary = (
+        int(sum(valid_salaries) / len(valid_salaries))
+        if valid_salaries else 0
+    )
 
     return {
         'vacancies_found': total_found,
@@ -145,14 +141,10 @@ def get_sj_statistic(vacancies, total_found):
     salaries = [predict_rub_salary_sj(v) for v in vacancies]
     valid_salaries = [s for s in salaries if s]
 
-    if not valid_salaries:
-        return {
-            'vacancies_found': total_found,
-            'vacancies_processed': 0,
-            'average_salary': 0
-        }
-
-    average_salary = int(sum(valid_salaries) / len(valid_salaries))
+    average_salary = (
+        int(sum(valid_salaries) / len(valid_salaries))
+        if valid_salaries else 0
+    )
 
     return {
         'vacancies_found': total_found,
