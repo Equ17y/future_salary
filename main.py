@@ -12,6 +12,7 @@ SJ_MOSCOW_TOWN_ID = 4
 SJ_IT_CATALOGUE_ID = 48
 SJ_RESULTS_PER_PAGE = 100
 
+
 def predict_salary(salary_from, salary_to):
     if salary_from and salary_to:
         return int((salary_from + salary_to) / 2)
@@ -98,11 +99,7 @@ def make_all_language_stat_from_hh(languages):
     return stat
 
 
-def get_vacancies_from_sj(language):
-    api_key = os.getenv("SECRET_KEY")
-    if not api_key:
-        raise ValueError("SECRET_KEY not found in environment variables")
-
+def get_vacancies_from_sj(language, api_key):
     url = 'https://api.superjob.ru/2.0/vacancies/'
     page = 0
     vacancies = []
@@ -153,11 +150,11 @@ def get_sj_statistic(vacancies, total_found):
     }
 
 
-def make_all_language_stat_from_sj(languages):
+def make_all_language_stat_from_sj(languages, api_key):
     stat = {}
     for language in languages:
         try:
-            vacancies, total_found = get_vacancies_from_sj(language)
+            vacancies, total_found = get_vacancies_from_sj(language, api_key)
             stat[language.lower()] = get_sj_statistic(vacancies, total_found)
         except (requests.RequestException, ValueError):
             stat[language.lower()] = {
@@ -187,11 +184,19 @@ def make_table(site_name, statistic):
 
 def main():
     load_dotenv()
+    superjob_api_key = os.getenv("SECRET_KEY")
+    if not superjob_api_key:
+        raise ValueError("SECRET_KEY not found in environment variables")
 
     languages = ['Python', 'C', 'C#', 'C++', 'Java', 'JS', 'Ruby', 'Go', '1с']
 
     print(make_table("HeadHunter", make_all_language_stat_from_hh(languages)))
-    print(make_table("SuperJob", make_all_language_stat_from_sj(languages)))
+    print(
+        make_table(
+            "SuperJob",
+            make_all_language_stat_from_sj(
+                languages,
+                superjob_api_key)))
 
 
 if __name__ == '__main__':
