@@ -5,6 +5,12 @@ from datetime import datetime, timedelta
 import time
 from dotenv import load_dotenv
 
+HH_MOSCOW_AREA_ID = 1
+HH_RESULTS_PER_PAGE = 100
+
+SJ_MOSCOW_TOWN_ID = 4
+SJ_IT_CATALOGUE_ID = 48
+SJ_RESULTS_PER_PAGE = 100
 
 def predict_salary(salary_from, salary_to):
     if salary_from and salary_to:
@@ -40,10 +46,10 @@ def get_vacancies_from_hh(language):
 
     while True:
         params = {
-            'area': 1,
+            'area': HH_MOSCOW_AREA_ID,
             'text': f'программист {language}',
             'page': page,
-            'per_page': 100,
+            'per_page': HH_RESULTS_PER_PAGE,
             'date_from': (
                 datetime.now() -
                 timedelta(
@@ -109,10 +115,10 @@ def get_vacancies_from_sj(language):
 
     while True:
         params = {
-            'town': 4,
-            'catalogues': 48,
+            'town': SJ_MOSCOW_TOWN_ID,
+            'catalogues': SJ_IT_CATALOGUE_ID,
             'keyword': f'программист {language}',
-            'count': 100,
+            'count': SJ_RESULTS_PER_PAGE,
             'page': page
         }
 
