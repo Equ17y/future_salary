@@ -190,13 +190,10 @@ def main():
 
     languages = ['Python', 'C', 'C#', 'C++', 'Java', 'JS', 'Ruby', 'Go', '1с']
 
-    print(make_table("HeadHunter", make_all_language_stat_from_hh(languages)))
-    print(
-        make_table(
-            "SuperJob",
-            make_all_language_stat_from_sj(
-                languages,
-                superjob_api_key)))
+    hh_stats = make_all_language_stat_from_hh(languages)
+    print(make_table("HeadHunter", hh_stats))
+    sj_stats = make_all_language_stat_from_sj(languages, superjob_api_key)
+    print(make_table("SuperJob", sj_stats))
 
 
 if __name__ == '__main__':
