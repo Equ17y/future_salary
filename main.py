@@ -59,14 +59,14 @@ def get_vacancies_from_hh(language):
 
         response = requests.get(url, params=params)
         response.raise_for_status()
-        hh_response_data = response.json()
+        page_data = response.json()
 
         if page == 0:
-            total_found = hh_response_data['found']
+            total_found = page_data['found']
 
-        vacancies.extend(hh_response_data.get('items', []))
+        vacancies.extend(page_data.get('items', []))
 
-        if page >= hh_response_data.get('pages', 0) - 1:
+        if page >= page_data.get('pages', 0) - 1:
             break
 
         page += 1
@@ -118,14 +118,14 @@ def get_vacancies_from_sj(language, api_key):
 
         response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
-        sj_response_data = response.json()
+        search_result = response.json()
 
         if page == 0:
-            total_found = sj_response_data.get('total', 0)
+            total_found = search_result.get('total', 0)
 
-        vacancies.extend(sj_response_data.get('objects', []))
+        vacancies.extend(search_result.get('objects', []))
 
-        if not sj_response_data.get('more', False):
+        if not search_result.get('more', False):
             break
 
         page += 1
